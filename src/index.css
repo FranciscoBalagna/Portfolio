@@ -1,24 +1,73 @@
 @import "tailwindcss";
 
+/* Paleta «café»: crema, espresso y un acento caramelo. */
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --color-brand: #2563EB;
-  --color-brand-dark: #1D4ED8;
-  --color-violet: #8B5CF6;
-  --color-ink: #1F1F1F;
-  --color-body: #3F3F46;
-  --color-muted: #71717A;
-  --color-line: #E7E7EA;
-  --color-paper: #FAFAFA;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --color-paper: #F6F1EA;     /* crema */
+  --color-foam: #FFFDF9;      /* espuma */
+  --color-ink: #2B1D14;       /* espresso */
+  --color-body: #4A3A2F;
+  --color-muted: #8A786A;
+  --color-line: rgba(43, 29, 20, 0.1);
+  --color-caramel: #B8733A;
+  --color-caramel-dark: #96592A;
+  --color-latte: #E6D5C3;
+  --color-sage: #6E8B6B;      /* verde para estados «hecho» */
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 body { @apply bg-paper text-body antialiased; }
-:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--color-latte); color: var(--color-ink); }
+:focus-visible { outline: 3px solid var(--color-caramel); outline-offset: 3px; border-radius: 8px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-/* Palabra destacada del titular */
-.text-gradient {
-  background: linear-gradient(90deg, var(--color-brand), var(--color-violet), #EC4899);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+/* Fondo: manchas suaves de latte y caramelo para que el cristal tenga algo que desenfocar. */
+.backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.backdrop span { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: .55; }
+.backdrop span:nth-child(1) { width: 38rem; height: 38rem; background: #EBCFB2; top: -12rem; left: -10rem; }
+.backdrop span:nth-child(2) { width: 30rem; height: 30rem; background: #D9B48F; top: 30%; right: -12rem; opacity: .35; }
+.backdrop span:nth-child(3) { width: 34rem; height: 34rem; background: #E9DCCB; bottom: -14rem; left: 20%; }
+
+/* Cristal esmerilado al estilo Apple. */
+.glass {
+  background: rgba(255, 253, 249, 0.55);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 10px 30px -12px rgba(43, 29, 20, 0.18);
 }
+.glass-dark {
+  background: rgba(43, 29, 20, 0.45);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Botones tipo Apple: píldora, leve escala al pasar y al pulsar. */
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem; border-radius: 9999px;
+  padding: .7rem 1.35rem; font-size: .9rem; font-weight: 500;
+  transition: transform .35s cubic-bezier(.25,.1,.25,1), background-color .25s, box-shadow .35s;
+}
+.btn:hover { transform: scale(1.03); }
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--color-ink); color: var(--color-foam); box-shadow: 0 8px 20px -10px rgba(43,29,20,.6); }
+.btn-primary:hover { background: #3A2719; }
+/* Enlace «Más información ›» */
+.link-more { display: inline-flex; align-items: center; gap: .15rem; color: var(--color-caramel-dark); font-weight: 500; }
+.link-more svg { transition: transform .3s cubic-bezier(.25,.1,.25,1); }
+.link-more:hover svg { transform: translateX(3px); }
+.link-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Tarjetas: elevación suave e imagen que se acerca despacio, como en apple.com */
+.card { transition: transform .6s cubic-bezier(.22,1,.36,1), box-shadow .6s cubic-bezier(.22,1,.36,1); }
+.card:hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 24px 50px -20px rgba(43,29,20,.3); }
+.card .zoom { transition: transform 1.2s cubic-bezier(.22,1,.36,1); }
+.card:hover .zoom { transform: scale(1.05); }
+
+/* Vapor sobre la taza */
+@keyframes steam { 0% { transform: translateY(6px) scaleX(1); opacity: 0 } 40% { opacity: .55 } 100% { transform: translateY(-18px) scaleX(1.4); opacity: 0 } }
+.steam span { display: block; width: 4px; height: 16px; border-radius: 4px; background: currentColor; filter: blur(2px); animation: steam 2.8s ease-out infinite; }
+.steam span:nth-child(2) { animation-delay: .9s } .steam span:nth-child(3) { animation-delay: 1.8s }
+@media (prefers-reduced-motion: reduce) { .steam span { animation: none; opacity: 0; } }

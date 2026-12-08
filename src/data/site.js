@@ -11,8 +11,16 @@ export const site = {
 }
 
 export const nav = [
-  ['proyectos', 'Proyectos'], ['experiencia', 'Experiencia'],
+  ['proyectos', 'Proyectos'], ['recorrido', 'Recorrido'],
   ['como-trabajo', 'Cómo trabajo'], ['contacto', 'Contacto'],
+]
+
+// Tarjeta «Hoy» del hero, al estilo de HomeOps. done: hecho · progress: en curso · nada: pendiente
+export const today = [
+  { label: 'Clase de DAM en Digitech', done: true },
+  { label: 'Turno en Cafetería Changui', done: true },
+  { label: 'Avanzar en HomeOps', progress: true },
+  { label: 'Encontrar mis prácticas', highlight: true },
 ]
 
 // Experiencia y formación: se muestran como lista, de más reciente a más antigua.
@@ -35,8 +43,8 @@ export const education = [
 ]
 
 export const languages = [
-  { title: 'Español', place: 'Nativo', date: '' },
-  { title: 'Inglés', place: 'Intermedio (B1-B2)', date: '' },
+  { title: 'Español', place: 'Nativo', level: 100 },
+  { title: 'Inglés', place: 'Intermedio (B1-B2)', level: 60 },
 ]
 
 // Iconos de react-icons (ver Stack.jsx). Añade o quita herramientas aquí.

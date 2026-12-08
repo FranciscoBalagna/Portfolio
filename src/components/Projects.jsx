@@ -7,12 +7,13 @@ const base = import.meta.env.BASE_URL
 
 function Cover({ p, featured }) {
   if (p.image) return <img src={`${base}${p.image}`} alt={`Captura de ${p.name}`} loading="lazy" className="zoom h-full w-full object-cover object-top" />
+  // Portada neutra al estilo de las páginas de producto de Apple: fondo suave y el icono como único punto de color.
   if (p.icon) return (
-    <div className="flex h-full flex-col items-center justify-center gap-5 bg-gradient-to-br from-[#1E7BFF] to-[#6D5BE8] px-6 text-center text-white">
-      <img src={`${base}${p.icon}`} alt="" loading="lazy" className={`zoom rounded-[1.6rem] shadow-2xl ring-1 ring-white/30 ${featured ? 'h-28 w-28' : 'h-20 w-20'}`} />
+    <div className="flex h-full flex-col items-center justify-center gap-5 bg-[radial-gradient(120%_90%_at_50%_0%,#FFFFFF_0%,#F3F1EE_55%,#E9E6E1_100%)] px-6 text-center">
+      <img src={`${base}${p.icon}`} alt="" loading="lazy" className={`zoom rounded-[1.6rem] shadow-[0_18px_40px_-14px_rgba(30,60,140,0.45)] ${featured ? 'h-28 w-28' : 'h-20 w-20'}`} />
       <div>
-        <p className="text-2xl font-semibold tracking-tight">{p.name}</p>
-        {p.tagline && <p className="mt-1 text-sm text-white/80">{p.tagline}</p>}
+        <p className="text-2xl font-semibold tracking-tight text-ink">{p.name}</p>
+        {p.tagline && <p className="mt-1 text-sm text-muted">{p.tagline}</p>}
       </div>
     </div>
   )

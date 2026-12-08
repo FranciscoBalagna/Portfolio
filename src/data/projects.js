@@ -1,17 +1,28 @@
-// Añade tus proyectos reales aquí. La web admite tantos como quieras (diseñada para 6+).
+// Añade tus proyectos aquí. Se muestran en tarjetas grandes de dos en dos.
 // Imágenes: guárdalas en /public/projects/ y usa la ruta 'projects/nombre.png'.
 // Si no pones image, se muestra un marcador visual.
 //
-// Ejemplo (descomenta y edita):
-//
+// Plantilla:
 // {
 //   name: 'Nombre del proyecto',
+//   tag: 'App Android',              // etiqueta corta bajo el título
+//   badge: 'Proyecto de clase',      // opcional: chip sobre la imagen
 //   description: 'Qué problema resuelve y qué aprendiste construyéndolo.',
 //   image: 'projects/mi-proyecto.png',
-//   tech: ['React', 'Tailwind', 'Spring Boot'],
+//   tech: ['Kotlin', 'Android Studio'],
 //   github: 'https://github.com/FranciscoBalagna/mi-proyecto',
-//   demo: 'https://franciscobalagna.github.io/mi-proyecto/',
+//   demo: '',
 // },
 
 export const projects = [
+  {
+    name: 'Portfolio personal',
+    tag: 'Web · React',
+    badge: 'Publicado',
+    description: 'Esta web: diseño, maquetación responsive y despliegue automático en GitHub Pages.',
+    image: 'projects/portfolio.jpg',
+    tech: ['React', 'Vite', 'Tailwind', 'Framer Motion'],
+    github: 'https://github.com/FranciscoBalagna/Portfolio',
+    demo: 'https://franciscobalagna.github.io/Portfolio/',
+  },
 ]

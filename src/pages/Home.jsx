@@ -1,24 +1,22 @@
 import { lazy, Suspense } from 'react'
 import Hero from '../components/Hero'
-import About from '../components/About'
-import Tech from '../components/Tech'
+import Projects from '../components/Projects'
 
 // Las secciones bajo el primer scroll se cargan en diferido.
-const Projects = lazy(() => import('../components/Projects'))
 const Experience = lazy(() => import('../components/Experience'))
-const Education = lazy(() => import('../components/Education'))
+const Gallery = lazy(() => import('../components/Gallery'))
+const HowIWork = lazy(() => import('../components/HowIWork'))
 const Contact = lazy(() => import('../components/Contact'))
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <About />
-      <Tech />
+      <Projects />
       <Suspense fallback={null}>
-        <Projects />
         <Experience />
-        <Education />
+        <Gallery />
+        <HowIWork />
         <Contact />
       </Suspense>
     </>

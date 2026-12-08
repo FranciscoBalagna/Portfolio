@@ -34,12 +34,18 @@ export default function HowIWork() {
             )
           })}
         </ul>
-        <ol className="mt-12 divide-y divide-line border-y border-line">
+        {/* Al pasar el ratón (o enfocar/tocar en móvil) la fila se oscurece y despliega la descripción. */}
+        <ol className="mt-12 border-b border-line">
           {principles.map(([title, text], i) => (
-            <li key={title} className="grid gap-2 py-6 sm:grid-cols-[4rem_1fr_1.4fr] sm:items-baseline sm:gap-6">
-              <span className="text-lg text-muted">{String(i + 1).padStart(3, '0')}</span>
-              <h3 className="text-lg font-medium text-ink sm:text-xl">{title}</h3>
-              <p className="text-muted">{text}</p>
+            <li key={title} tabIndex={0}
+              className="group cursor-default border-t border-line outline-none transition-transform duration-300 hover:-translate-y-px focus-within:-translate-y-px focus:-translate-y-px">
+              <div className="flex min-h-24 items-center sm:min-h-28">
+                <span className="w-16 text-xl font-medium text-[#858585] transition-colors duration-300 group-hover:text-ink group-focus:text-ink sm:w-24 sm:text-3xl">{String(i + 1).padStart(3, '0')}</span>
+                <h3 className="text-xl font-medium tracking-tight text-[#858585] transition-colors duration-300 group-hover:text-ink group-focus:text-ink sm:text-3xl">{title}</h3>
+              </div>
+              <p className="ml-16 max-h-0 -translate-y-1.5 overflow-hidden text-[15px] leading-relaxed text-ink/70 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:mb-6 group-hover:max-h-36 group-hover:translate-y-0 group-hover:opacity-100 group-focus:mb-6 group-focus:max-h-36 group-focus:translate-y-0 group-focus:opacity-100 sm:ml-24">
+                {text}
+              </p>
             </li>
           ))}
         </ol>

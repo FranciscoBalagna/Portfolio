@@ -22,10 +22,3 @@ body { @apply bg-paper text-body antialiased; }
   background: linear-gradient(90deg, var(--color-brand), var(--color-violet), #EC4899);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-
-/* Guías verticales sutiles a los lados del contenido */
-.guides { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-.guides::before {
-  content: ""; position: absolute; inset: 0 max(1rem, calc((100% - 64rem) / 2));
-  border-inline: 1px solid var(--color-line);
-}

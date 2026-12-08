@@ -16,13 +16,14 @@ export const nav = [
 ]
 
 // Experiencia y formación: se muestran como lista, de más reciente a más antigua.
+// En formación, la entrada con main: true se destaca; el resto va en «Cursos y certificaciones».
 export const experience = [
   { title: 'Encargado', place: 'Cafetería Changui · Barcelona', date: '2025 – Actualidad',
     detail: 'Supervisión de operaciones diarias, coordinación de equipos, gestión de proveedores y resolución de incidencias.' },
 ]
 
 export const education = [
-  { title: 'Desarrollo de Aplicaciones Multiplataforma (DAM)', place: 'Digitech · Barcelona', date: 'En curso · 2º año',
+  { main: true, title: 'Desarrollo de Aplicaciones Multiplataforma (DAM)', place: 'Digitech · Barcelona', date: 'En curso · 2º año',
     detail: 'Programación en Java y Kotlin, desarrollo Android, bases de datos SQL, POO, testing, control de versiones y sistemas ERP.' },
   { title: 'Formación Full Stack Development', place: 'Curso de especialización', date: '',
     detail: 'Desarrollo web de front-end a back-end: HTML5, CSS3, JavaScript y bases de datos.' },

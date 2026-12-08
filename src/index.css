@@ -1,16 +1,15 @@
 @import "tailwindcss";
 
-/* Paleta «café»: crema, espresso y un acento caramelo. */
+/* Paleta neutra estilo Apple con un único acento caramelo (el guiño al café). */
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Fraunces", ui-serif, Georgia, serif;
-  --color-paper: #F6F1EA;     /* crema */
-  --color-foam: #FFFDF9;      /* espuma */
-  --color-ink: #2B1D14;       /* espresso */
-  --color-body: #4A3A2F;
-  --color-muted: #8A786A;
-  --color-line: rgba(43, 29, 20, 0.1);
-  --color-caramel: #B8733A;
+  --color-paper: #FBFAF8;     /* blanco roto, apenas cálido */
+  --color-foam: #FFFFFF;
+  --color-ink: #1D1D1F;       /* casi negro, como Apple */
+  --color-body: #424245;
+  --color-muted: #86868B;
+  --color-line: rgba(0, 0, 0, 0.08);
+  --color-caramel: #B06A2E;
   --color-caramel-dark: #96592A;
   --color-latte: #E6D5C3;
   --color-sage: #6E8B6B;      /* verde para estados «hecho» */
@@ -24,21 +23,21 @@ body { @apply bg-paper text-body antialiased; }
 
 /* Fondo: manchas suaves de latte y caramelo para que el cristal tenga algo que desenfocar. */
 .backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.backdrop span { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: .55; }
-.backdrop span:nth-child(1) { width: 38rem; height: 38rem; background: #EBCFB2; top: -12rem; left: -10rem; }
-.backdrop span:nth-child(2) { width: 30rem; height: 30rem; background: #D9B48F; top: 30%; right: -12rem; opacity: .35; }
-.backdrop span:nth-child(3) { width: 34rem; height: 34rem; background: #E9DCCB; bottom: -14rem; left: 20%; }
+.backdrop span { position: absolute; border-radius: 9999px; filter: blur(100px); opacity: .35; }
+.backdrop span:nth-child(1) { width: 36rem; height: 36rem; background: #F1DCC6; top: -16rem; right: -8rem; }
+.backdrop span:nth-child(2) { display: none; }
+.backdrop span:nth-child(3) { display: none; }
 
 /* Cristal esmerilado al estilo Apple. */
 .glass {
-  background: rgba(255, 253, 249, 0.55);
+  background: rgba(255, 255, 255, 0.6);
   -webkit-backdrop-filter: blur(22px) saturate(170%);
   backdrop-filter: blur(22px) saturate(170%);
   border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 10px 30px -12px rgba(43, 29, 20, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 8px 30px -12px rgba(0, 0, 0, 0.12);
 }
 .glass-dark {
-  background: rgba(43, 29, 20, 0.45);
+  background: rgba(29, 29, 31, 0.4);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
   backdrop-filter: blur(16px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -52,8 +51,8 @@ body { @apply bg-paper text-body antialiased; }
 }
 .btn:hover { transform: scale(1.03); }
 .btn:active { transform: scale(.97); }
-.btn-primary { background: var(--color-ink); color: var(--color-foam); box-shadow: 0 8px 20px -10px rgba(43,29,20,.6); }
-.btn-primary:hover { background: #3A2719; }
+.btn-primary { background: var(--color-ink); color: var(--color-foam); box-shadow: 0 8px 20px -10px rgba(0,0,0,.45); }
+.btn-primary:hover { background: #000; }
 /* Enlace «Más información ›» */
 .link-more { display: inline-flex; align-items: center; gap: .15rem; color: var(--color-caramel-dark); font-weight: 500; }
 .link-more svg { transition: transform .3s cubic-bezier(.25,.1,.25,1); }
@@ -62,7 +61,7 @@ body { @apply bg-paper text-body antialiased; }
 
 /* Tarjetas: elevación suave e imagen que se acerca despacio, como en apple.com */
 .card { transition: transform .6s cubic-bezier(.22,1,.36,1), box-shadow .6s cubic-bezier(.22,1,.36,1); }
-.card:hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 24px 50px -20px rgba(43,29,20,.3); }
+.card:hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 24px 50px -20px rgba(0,0,0,.2); }
 .card .zoom { transition: transform 1.2s cubic-bezier(.22,1,.36,1); }
 .card:hover .zoom { transform: scale(1.05); }
 

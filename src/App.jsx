@@ -12,7 +12,7 @@ export default function App() {
         <Navbar />
         <main id="main"><Home /></main>
         <footer className="py-10 text-center text-sm text-muted">
-          Hecho en Barcelona, con café ☕ · © {new Date().getFullYear()} Francisco Martín Balagna
+          Hecho en Barcelona con café · © {new Date().getFullYear()} Francisco Martín Balagna
         </footer>
       </div>
     </>

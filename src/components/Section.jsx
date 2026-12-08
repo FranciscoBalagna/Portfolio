@@ -7,21 +7,20 @@ export default function Section({ id, eyebrow, title, intro, children }) {
   return (
     <section id={id} aria-labelledby={`${id}-t`}>
       <motion.div
-        className="mx-auto max-w-6xl px-5 py-20 sm:px-6"
-        initial={reduce ? false : { opacity: 0, y: 20 }}
+        className="mx-auto max-w-5xl px-5 py-20 sm:px-6 md:py-28"
+        initial={reduce ? false : { opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-80px' }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="flex items-start gap-3">
-          <Check inView className="mt-1.5" />
-          <div>
-            {eyebrow && <p className="font-serif text-lg italic text-caramel-dark">{eyebrow}</p>}
-            <h2 id={`${id}-t`} className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{title}</h2>
-            {intro && <p className="mt-2 max-w-xl text-muted">{intro}</p>}
-          </div>
-        </div>
-        <div className="mt-10">{children}</div>
+        {eyebrow && (
+          <p className="flex items-center gap-2 text-sm font-medium text-caramel">
+            <Check inView size={18} />{eyebrow}
+          </p>
+        )}
+        <h2 id={`${id}-t`} className="mt-3 text-4xl font-semibold tracking-[-0.03em] text-ink sm:text-5xl">{title}</h2>
+        {intro && <p className="mt-3 max-w-xl text-lg text-muted">{intro}</p>}
+        <div className="mt-12">{children}</div>
       </motion.div>
     </section>
   )

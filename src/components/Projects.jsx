@@ -21,14 +21,14 @@ function Cover({ p, featured }) {
 
 export default function Projects() {
   return (
-    <Section id="proyectos" eyebrow="La especialidad de la casa" title="Proyectos" intro="Lo que construyo mientras aprendo.">
-      <ul className="grid gap-4 md:grid-cols-5">
+    <Section id="proyectos" eyebrow="Trabajo seleccionado" title="Proyectos" intro="Lo que construyo mientras aprendo.">
+      <ul className="grid gap-x-6 gap-y-14 md:grid-cols-2">
         {projects.map((p, i) => {
           const featured = i === 0
           const href = p.demo || p.github
           return (
-            <li key={p.name} className={`card glass group flex flex-col overflow-hidden rounded-[2rem] ${featured ? 'md:col-span-3' : 'md:col-span-2'}`}>
-              <div className="relative m-2 aspect-[4/3] overflow-hidden rounded-[1.6rem]">
+            <li key={p.name} className={`card-plain group flex flex-col `}>
+              <div className="card relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-white shadow-[0_8px_30px_-12px_rgba(0,0,0,0.15)] ring-1 ring-black/5">
                 <Cover p={p} featured={featured} />
                 {p.badge && (
                   <span className="glass absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-ink">
@@ -36,12 +36,12 @@ export default function Projects() {
                   </span>
                 )}
               </div>
-              <div className="flex flex-1 flex-col px-5 pb-6 pt-3">
-                <p className="text-xs font-medium uppercase tracking-wider text-caramel-dark">{p.tag}</p>
+              <div className="flex flex-1 flex-col px-1 pt-5">
+                <p className="text-xs font-medium uppercase tracking-wider text-muted">{p.tag}</p>
                 <h3 className="mt-1 text-xl font-semibold tracking-tight text-ink">{p.name}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-body">{p.description}</p>
                 <ul className="mt-4 flex flex-wrap gap-1.5">
-                  {p.tech.map((t) => <li key={t} className="rounded-full bg-white/70 px-2.5 py-0.5 text-xs font-medium text-body">{t}</li>)}
+                  {p.tech.map((t) => <li key={t} className="rounded-full bg-black/[0.04] px-2.5 py-0.5 text-xs font-medium text-body">{t}</li>)}
                 </ul>
                 <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
                   {href && <a href={href} target="_blank" rel="noreferrer" className="link-more">Ver proyecto<FiChevronRight aria-hidden /></a>}

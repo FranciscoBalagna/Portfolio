@@ -14,9 +14,9 @@ export default function Navbar() {
     `rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-300 ${active === id ? 'bg-ink text-foam' : 'text-body hover:bg-white/60'}`
   return (
     <header className="sticky top-3 z-40 px-4">
-      <nav className="glass mx-auto flex max-w-[69rem] items-center justify-between rounded-full py-2 pl-5 pr-2" aria-label="Principal">
+      <nav className="glass mx-auto flex max-w-[61rem] items-center justify-between rounded-full py-2 pl-5 pr-2" aria-label="Principal">
         <a href="#top" className="flex items-center gap-2 leading-tight">
-          <span className="font-serif text-lg italic text-ink">Francisco</span>
+          <span className="font-semibold tracking-tight text-ink">Francisco Balagna</span>
           <span className="hidden text-xs text-muted sm:inline">· {site.role}</span>
         </a>
         <ul className="hidden gap-1 md:flex">
@@ -33,7 +33,7 @@ export default function Navbar() {
         </div>
       </nav>
       {open && (
-        <ul className="glass mx-auto mt-2 max-w-[69rem] rounded-3xl p-2 md:hidden">
+        <ul className="glass mx-auto mt-2 max-w-[61rem] rounded-3xl p-2 md:hidden">
           {nav.map(([id, label]) => (
             <li key={id}><a href={`#${id}`} onClick={() => setOpen(false)} className={`block ${link(id)}`}>{label}</a></li>
           ))}

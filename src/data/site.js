@@ -22,16 +22,25 @@ export const experience = [
 ]
 
 export const education = [
-  { title: 'Desarrollo de Aplicaciones Multiplataforma (DAM)', place: 'Digitech', date: 'En curso · 2º año' },
-  { title: 'Formación Full Stack Development', place: 'Curso', date: '' },
-  { title: 'Fundamentos de UX Research y Prototipado', place: 'Google', date: '' },
-  { title: 'Python Essentials 1', place: 'Cisco Networking Academy', date: '' },
+  { title: 'Desarrollo de Aplicaciones Multiplataforma (DAM)', place: 'Digitech · Barcelona', date: 'En curso · 2º año',
+    detail: 'Programación en Java y Kotlin, desarrollo Android, bases de datos SQL, POO, testing, control de versiones y sistemas ERP.' },
+  { title: 'Formación Full Stack Development', place: 'Curso de especialización', date: '',
+    detail: 'Desarrollo web de front-end a back-end: HTML5, CSS3, JavaScript y bases de datos.' },
+  { title: 'Fundamentos de UX Research y Prototipado', place: 'Google', date: '',
+    detail: 'Investigación con usuarios, wireframes y prototipos para diseñar interfaces centradas en las personas.' },
+  { title: 'Python Essentials 1', place: 'Cisco Networking Academy', date: '',
+    detail: 'Fundamentos de programación con Python: sintaxis, estructuras de datos, funciones y lógica.' },
   { title: 'Bachillerato con orientación en Economía', place: 'Argentina', date: '' },
+]
+
+export const languages = [
+  { title: 'Español', place: 'Nativo', date: '' },
+  { title: 'Inglés', place: 'Intermedio (B1-B2)', date: '' },
 ]
 
 // Iconos de react-icons (ver Stack.jsx). Añade o quita herramientas aquí.
 export const stack = [
-  'Java', 'Kotlin', 'Python', 'JavaScript', 'React', 'Tailwind', 'MySQL',
+  'Java', 'Kotlin', 'Python', 'JavaScript', 'TypeScript', 'React', 'Expo', 'Tailwind', 'MySQL',
   'Git', 'GitHub', 'Docker', 'Android Studio', 'IntelliJ IDEA', 'Figma',
 ]
 

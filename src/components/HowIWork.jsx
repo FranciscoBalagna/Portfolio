@@ -1,7 +1,7 @@
 import { FaJava } from 'react-icons/fa'
 import {
   SiKotlin, SiPython, SiJavascript, SiReact, SiTailwindcss, SiMysql, SiGit, SiGithub,
-  SiDocker, SiAndroidstudio, SiIntellijidea, SiFigma,
+  SiDocker, SiAndroidstudio, SiIntellijidea, SiFigma, SiTypescript, SiExpo,
 } from 'react-icons/si'
 import Section from './Section'
 import { stack, principles } from '../data/site'
@@ -10,6 +10,7 @@ const icons = {
   Java: FaJava, Kotlin: SiKotlin, Python: SiPython, JavaScript: SiJavascript, React: SiReact,
   Tailwind: SiTailwindcss, MySQL: SiMysql, Git: SiGit, GitHub: SiGithub, Docker: SiDocker,
   'Android Studio': SiAndroidstudio, 'IntelliJ IDEA': SiIntellijidea, Figma: SiFigma,
+  TypeScript: SiTypescript, Expo: SiExpo,
 }
 
 export default function HowIWork() {

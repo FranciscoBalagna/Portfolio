@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Section from './Section'
-import { experience, education } from '../data/site'
+import { experience, education, languages } from '../data/site'
 
 function List({ title, items, limit = items.length }) {
   const [all, setAll] = useState(false)
@@ -36,7 +36,8 @@ export default function Experience() {
     <Section id="experiencia" title="Experiencia y formación">
       <div className="grid gap-12">
         <List title="Experiencia" items={experience} />
-        <List title="Formación" items={education} limit={3} />
+        <List title="Formación" items={education} />
+        <List title="Idiomas" items={languages} />
       </div>
     </Section>
   )

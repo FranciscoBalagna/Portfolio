@@ -63,7 +63,7 @@ export default function Experience() {
   const main = education.find((e) => e.main)
   const secondary = education.filter((e) => !e.main)
   return (
-    <Section id="recorrido" eyebrow="Recorrido" title="Experiencia y formación">
+    <Section id="recorrido" title="Experiencia y formación">
       <div className="space-y-10">
         <Block label="Formación">{main && <Item i={main} done={false} />}</Block>
         <Block label="Experiencia">{experience.map((e) => <Item key={e.title} i={e} done={false} />)}</Block>

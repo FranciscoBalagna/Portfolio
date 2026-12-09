@@ -15,7 +15,7 @@ const icons = {
 
 export default function HowIWork() {
   return (
-    <Section id="como-trabajo" eyebrow="Cómo trabajo" title="Herramientas y principios">
+    <Section id="como-trabajo" title="Cómo trabajo">
       <div>
         <p className="text-sm font-medium text-muted">Mi stack</p>
         <ul className="mt-4 flex flex-wrap gap-2">

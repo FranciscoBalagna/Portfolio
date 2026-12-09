@@ -22,7 +22,7 @@ function Cover({ p, featured }) {
 
 export default function Projects() {
   return (
-    <Section id="proyectos" eyebrow="Trabajo seleccionado" title="Proyectos" intro="Lo que construyo mientras aprendo.">
+    <Section id="proyectos" title="Proyectos" intro="Lo que construyo mientras aprendo.">
       <ul className="grid gap-x-6 gap-y-14 md:grid-cols-2">
         {projects.map((p, i) => {
           const featured = i === 0

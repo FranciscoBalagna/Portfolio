@@ -4,8 +4,7 @@ import Contact from '../components/Contact'
 import { projects } from '../data/projects'
 
 // Página de presentación (caso de estudio) de HomeOps.
-// Las capturas aún no existen: <Shot> muestra un hueco elegante. Cuando las tengas,
-// guárdalas en /public/projects/homeops/ y pon la ruta en `src` (por ejemplo 'projects/homeops/hoy.png').
+// Capturas en /public/projects/homeops/ (simulador de iPhone). Si a una funcionalidad le falta `src`, <Shot> muestra un hueco.
 
 const base = import.meta.env.BASE_URL
 const ease = [0.22, 1, 0.36, 1]
@@ -25,7 +24,7 @@ function Shot({ src, alt, label }) {
   return (
     <figure className="card mx-auto w-full max-w-[17rem] overflow-hidden rounded-[2.2rem] bg-[radial-gradient(120%_90%_at_50%_0%,#FFFFFF_0%,#F3F1EE_55%,#E9E6E1_100%)] shadow-[0_8px_30px_-12px_rgba(0,0,0,0.15)] ring-1 ring-black/5">
       {src
-        ? <img src={`${base}${src}`} alt={alt} loading="lazy" className="zoom w-full" />
+        ? <img src={`${base}${src}`} alt={alt} loading="lazy" width="720" height="1565" className="zoom block h-auto w-full" />
         : (
           <div className="flex aspect-[9/19] flex-col items-center justify-center gap-3 px-4 text-center text-muted">
             <img src={`${base}projects/homeops-icon.png`} alt="" className="zoom h-14 w-14 rounded-2xl opacity-90 shadow-[0_12px_28px_-12px_rgba(30,60,140,0.45)]" />
@@ -61,11 +60,11 @@ const tldr = [
 ]
 
 const features = [
-  { kicker: 'Hoy', title: 'Lo de hoy, de un vistazo', text: 'El progreso del día, una barra para filtrar por módulo y pestañas para pendientes, vencidas y hechas. Se completa una tarea deslizando o tocando el círculo, y se puede posponer a otra hora, siempre con deshacer.', label: 'Pantalla Hoy' },
-  { kicker: 'Módulos', title: 'Las tareas, agrupadas por lugares', text: 'Mi casa, la casa de un amigo, el trabajo. Cada módulo tiene su color, icono y fotos informativas, como dónde está la comida de los gatos.', label: 'Módulos' },
-  { kicker: 'Recurrencia inteligente', title: 'Desde la última vez, o con calendario fijo', text: 'La comida húmeda toca cada 3 días desde la última vez que se dio; la basura, los lunes y jueves. HomeOps entiende las dos formas, algo que la mayoría de apps de recordatorios mezclan.', label: 'Editor de tareas' },
-  { kicker: 'Recordatorios amables', title: 'Avisos que no agobian', text: 'Un aviso principal, uno previo opcional y un único segundo aviso, con horas de silencio y acciones para completar o posponer desde la propia notificación.', label: 'Notificaciones' },
-  { kicker: 'Progreso', title: 'Rachas y estadísticas', text: 'Tareas completadas por semana y mes, porcentaje de cumplimiento, racha actual y mejor racha, con un gráfico semanal y logros.', label: 'Progreso' },
+  { kicker: 'Hoy', title: 'Lo de hoy, de un vistazo', text: 'El progreso del día, una barra para filtrar por módulo y pestañas para pendientes, vencidas y hechas. Se completa una tarea deslizando o tocando el círculo, y se puede posponer a otra hora, siempre con deshacer.', label: 'Pantalla Hoy', src: 'projects/homeops/hoy.webp', alt: 'Pantalla Hoy de HomeOps con pestañas Pendientes, Vencidas y Hechas y filtro por módulo' },
+  { kicker: 'Módulos', title: 'Las tareas, agrupadas por lugares', text: 'Mi casa, la casa de un amigo, el trabajo. Cada módulo tiene su color, icono y fotos informativas, como dónde está la comida de los gatos.', label: 'Módulos', src: 'projects/homeops/modulo.webp', alt: 'Detalle del módulo Casa de Juan con sus tareas recurrentes' },
+  { kicker: 'Recurrencia inteligente', title: 'Desde la última vez, o con calendario fijo', text: 'La comida húmeda toca cada 3 días desde la última vez que se dio; la basura, los lunes y jueves. HomeOps entiende las dos formas, algo que la mayoría de apps de recordatorios mezclan.', label: 'Editor de tareas', src: 'projects/homeops/recurrencia.webp', alt: 'Editor de tarea con recurrencia cada 2 días contando desde la última vez' },
+  { kicker: 'Recordatorios amables', title: 'Avisos que no agobian', text: 'Un aviso principal, uno previo opcional y un único segundo aviso, con horas de silencio y acciones para completar o posponer desde la propia notificación.', label: 'Notificaciones', src: 'projects/homeops/avisos.webp', alt: 'Ajustes de recordatorio con aviso previo y segundo aviso' },
+  { kicker: 'Progreso', title: 'Rachas y estadísticas', text: 'Tareas completadas por semana y mes, porcentaje de cumplimiento, racha actual y mejor racha, con un gráfico semanal y logros.', label: 'Progreso', src: 'projects/homeops/progreso.webp', alt: 'Pantalla de progreso con gráfica semanal y logros' },
 ]
 
 const decisions = [
@@ -129,9 +128,8 @@ export default function HomeOps() {
 
       {/* Portada */}
       <motion.div {...item(4)} className="mx-auto mt-12 max-w-6xl px-5 sm:px-6">
-        <div className="card flex aspect-[16/9] md:aspect-[21/9] flex-col items-center justify-center gap-6 overflow-hidden rounded-[2rem] bg-[radial-gradient(120%_90%_at_50%_0%,#FFFFFF_0%,#F3F1EE_55%,#E9E6E1_100%)] shadow-[0_8px_30px_-12px_rgba(0,0,0,0.15)] ring-1 ring-black/5">
-          <img src={`${base}projects/homeops-icon.png`} alt="Icono de HomeOps" className="zoom h-24 w-24 rounded-[1.6rem] shadow-[0_18px_40px_-14px_rgba(30,60,140,0.45)] sm:h-32 sm:w-32 sm:rounded-[2rem]" />
-          <p className="text-sm text-muted">Demo en vídeo próximamente</p>
+        <div className="card overflow-hidden rounded-[2rem] shadow-[0_8px_30px_-12px_rgba(0,0,0,0.15)] ring-1 ring-black/5">
+          <img src={`${base}projects/homeops/portada.jpg`} alt="Tres pantallas de HomeOps: Hoy en modo claro, Hoy en modo oscuro y el detalle del módulo Casa de Juan" width="1600" height="1200" className="zoom block aspect-[4/3] w-full object-cover object-top md:aspect-[16/9]" />
         </div>
       </motion.div>
 
@@ -178,7 +176,7 @@ export default function HomeOps() {
                 <H2 kicker={f.kicker}>{f.title}</H2>
                 <p className="mt-4 text-lg leading-relaxed text-body">{f.text}</p>
               </div>
-              <Shot label={f.label} alt={f.label} />
+              <Shot label={f.label} src={f.src} alt={f.alt} />
             </Reveal>
           ))}
         </div>

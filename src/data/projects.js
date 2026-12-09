@@ -20,7 +20,8 @@ export const projects = [
     tag: 'App iOS · React Native',
     badge: 'En desarrollo',
     description: 'Rutinas personales y tareas del hogar en una sola lista, agrupadas por los lugares donde ocurren. Local-first, con recurrencias inteligentes, recordatorios, calendario y estadísticas de progreso. Arquitectura limpia por capas y 131 tests.',
-    icon: 'projects/homeops-icon.png', // portada generada con el icono mientras no haya capturas
+    image: 'projects/homeops/portada.jpg',
+    icon: 'projects/homeops-icon.png',
     tagline: '¿Qué tengo que hacer hoy, y dónde?',
     tech: ['React Native', 'Expo', 'TypeScript', 'SQLite', 'Zustand', 'NativeWind', 'Jest'],
     github: '', // repositorio privado

@@ -26,6 +26,7 @@ export const projects = [
     github: '', // repositorio privado
     demo: '',
     note: 'Repositorio privado · código disponible bajo petición',
+    page: '#/homeops', // página de presentación del proyecto (src/pages/HomeOps.jsx)
   },
   {
     name: 'Portfolio personal',

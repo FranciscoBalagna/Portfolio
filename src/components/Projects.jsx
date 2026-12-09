@@ -26,17 +26,18 @@ export default function Projects() {
       <ul className="grid gap-x-6 gap-y-14 md:grid-cols-2">
         {projects.map((p, i) => {
           const featured = i === 0
-          const href = p.demo || p.github
+          const href = p.page || p.demo || p.github
+          const external = !p.page
           return (
             <li key={p.name} className={`card-plain group flex flex-col `}>
-              <div className="card relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-white shadow-[0_8px_30px_-12px_rgba(0,0,0,0.15)] ring-1 ring-black/5">
+              <a href={href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})} aria-label={`Abrir ${p.name}`} className="card relative block aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-white shadow-[0_8px_30px_-12px_rgba(0,0,0,0.15)] ring-1 ring-black/5">
                 <Cover p={p} featured={featured} />
                 {p.badge && (
                   <span className="glass absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-ink">
                     <span className="h-1.5 w-1.5 rounded-full bg-sage" aria-hidden />{p.badge}
                   </span>
                 )}
-              </div>
+              </a>
               <div className="flex flex-1 flex-col px-1 pt-5">
                 <p className="text-xs font-medium uppercase tracking-wider text-muted">{p.tag}</p>
                 <h3 className="mt-1 text-xl font-semibold tracking-tight text-ink">{p.name}</h3>
@@ -45,7 +46,7 @@ export default function Projects() {
                   {p.tech.map((t) => <li key={t} className="rounded-full bg-black/[0.04] px-2.5 py-0.5 text-xs font-medium text-body">{t}</li>)}
                 </ul>
                 <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-                  {href && <a href={href} target="_blank" rel="noreferrer" className="link-more">Ver proyecto<FiChevronRight aria-hidden /></a>}
+                  {href && <a href={href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})} className="link-more">{p.page ? 'Ver presentación' : 'Ver proyecto'}<FiChevronRight aria-hidden /></a>}
                   {p.github && p.demo && <a href={p.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 font-medium text-muted transition-colors hover:text-ink"><FaGithub aria-hidden />Código</a>}
                   {p.note && <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted"><FiLock aria-hidden />{p.note}</span>}
                 </div>

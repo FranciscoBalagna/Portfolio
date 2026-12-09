@@ -129,7 +129,7 @@ export default function HomeOps() {
       {/* Portada */}
       <motion.div {...item(4)} className="mx-auto mt-12 max-w-6xl px-5 sm:px-6">
         <div className="card overflow-hidden rounded-[2rem] shadow-[0_8px_30px_-12px_rgba(0,0,0,0.15)] ring-1 ring-black/5">
-          <img src={`${base}projects/homeops/portada.jpg`} alt="Tres pantallas de HomeOps: Hoy en modo claro, Hoy en modo oscuro y el detalle del módulo Casa de Juan" width="1600" height="1200" className="zoom block aspect-[4/3] w-full object-cover object-top md:aspect-[16/9]" />
+          <img src={`${base}projects/homeops/portada.jpg`} alt="Tres pantallas de HomeOps: el detalle del módulo Casa de Juan, la vista Hoy y la pantalla de progreso" width="1600" height="1200" className="zoom block aspect-[4/3] w-full object-cover object-top md:aspect-[16/9]" />
         </div>
       </motion.div>
 

@@ -1,7 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { FiDownload, FiChevronRight } from 'react-icons/fi'
-import Check from './Check'
-import { site, today } from '../data/site'
+import { site } from '../data/site'
 
 const base = import.meta.env.BASE_URL
 
@@ -11,9 +10,8 @@ export default function Hero() {
     initial: { opacity: 0, y: 24, filter: 'blur(6px)' }, animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
     transition: { delay: 0.1 + i * 0.1, duration: 0.9, ease: [0.22, 1, 0.36, 1] },
   }
-  const doneCount = today.filter((t) => t.done).length
   return (
-    <section id="top" className="mx-auto max-w-5xl px-5 pb-16 pt-16 sm:px-6 md:pt-28">
+    <section id="top" className="mx-auto max-w-5xl px-5 pb-24 pt-16 sm:px-6 md:pb-32 md:pt-28">
       <motion.p {...item(0)} className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
         <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sage opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-sage" /></span>
         <span className="font-medium text-ink">Disponible para prácticas</span> · Barcelona · DAM 2º año
@@ -41,22 +39,6 @@ export default function Hero() {
         <a href="#proyectos" className="link-more">Ver proyectos<FiChevronRight aria-hidden /></a>
       </motion.div>
 
-      {/* «Hoy», al estilo de HomeOps: una lista sencilla, sin tarjeta */}
-      <motion.div {...item(4)} className="mt-20 max-w-md">
-        <div className="flex items-baseline justify-between border-b border-line pb-3">
-          <p className="text-sm font-semibold text-ink">Hoy</p>
-          <p className="text-xs text-muted">{doneCount} de {today.length}</p>
-        </div>
-        <ul>
-          {today.map((t) => (
-            <li key={t.label} className="flex items-center gap-3 border-b border-line py-3">
-              <Check done={!!t.done} progress={!!t.progress} size={20} />
-              <span className={`text-sm ${t.done ? 'text-muted line-through decoration-black/20' : 'text-ink'}`}>{t.label}</span>
-              {t.highlight && <a href="#contacto" className="link-more ml-auto text-sm">¿Me ayudas?<FiChevronRight aria-hidden /></a>}
-            </li>
-          ))}
-        </ul>
-      </motion.div>
     </section>
   )
 }

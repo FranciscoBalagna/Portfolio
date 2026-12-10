@@ -20,7 +20,7 @@ export default function Contact() {
         <h2 id="contacto-t" className="mx-auto mt-6 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-ink sm:text-6xl">
           ¿Un café y hablamos <span className="text-caramel">de prácticas</span>?
         </h2>
-        <p className="mx-auto mt-5 max-w-md text-lg text-muted">Me falta una tarea de la lista de hoy. Respondo rápido, y el café lo pongo yo.</p>
+        <p className="mx-auto mt-5 max-w-md text-lg text-muted">Estoy buscando mis prácticas de DAM. Respondo rápido, y el café lo pongo yo.</p>
         <div className="mt-9 flex flex-col items-center gap-4">
           <a href={`mailto:${site.email}`} className="btn btn-primary px-6 py-3 text-base"><FiMail aria-hidden />{site.email}</a>
           <div className="flex flex-wrap justify-center gap-2">

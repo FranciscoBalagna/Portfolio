@@ -15,14 +15,6 @@ export const nav = [
   ['como-trabajo', 'Cómo trabajo'], ['contacto', 'Contacto'],
 ]
 
-// Tarjeta «Hoy» del hero, al estilo de HomeOps. done: hecho · progress: en curso · nada: pendiente
-export const today = [
-  { label: 'Clase de DAM en Digitech', done: true },
-  { label: 'Turno en Cafetería Changui', done: true },
-  { label: 'Avanzar en HomeOps', progress: true },
-  { label: 'Encontrar mis prácticas', highlight: true },
-]
-
 // Experiencia y formación: se muestran como lista, de más reciente a más antigua.
 // En formación, la entrada con main: true se destaca; el resto va en «Cursos y certificaciones».
 export const experience = [
